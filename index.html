@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMMORTAL</title>
+  <style>
+    :root {
+      --site-primary: #181818;
+      --site-on-primary: #f3f0e9;
+      --site-secondary: #292929;
+      --site-on-secondary: #f3f0e9;
+      --site-background: #000000;
+      --site-on-background: #f3f0e9;
+      --site-font-body: Arial, Helvetica, sans-serif;
+      --site-font-heading: Georgia, 'Times New Roman', serif;
+      --site-heading-scale: 1;
+      --site-spacing-scale: 1;
+      --site-radius-scale: 1;
+      --site-decoration-opacity: 1;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      background: #000000;
+      color: var(--site-on-background);
+      font-family: var(--site-font-body);
+    }
+    .app {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background-color: #000000;
+      border-radius: 0;
+      isolation: isolate;
+    }
+    .grain { display: none; }
+    .number-field {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      align-items: center;
+      justify-items: center;
+      padding: 1.5vh 1vw;
+    }
+    .number-mark {
+      position: absolute;
+      color: rgba(235, 235, 235, .34);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.08em;
+      line-height: 1;
+      white-space: nowrap;
+      transform: none;
+    }
+    .exit {
+      position: absolute;
+      top: clamp(24px, 5vh, 48px);
+      right: clamp(22px, 5vw, 58px);
+      color: #bcb8b0;
+      background: transparent;
+      border: 1px solid #44413d;
+      border-radius: 2px;
+      padding: 12px 19px;
+      font: 11px var(--site-font-body);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .exit:hover, .exit:focus-visible {
+      color: #fff;
+      border-color: #aaa39a;
+      background: #ffffff0b;
+      outline: none;
+    }
+    .center {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      transform: translateY(-1vh);
+      padding: 24px;
+    }
+    h1 {
+      margin: 0;
+      color: #e9e5dc;
+      font-family: 'Old English Text MT', 'UnifrakturCook', 'Blackletter', 'Palatino Linotype', Georgia, serif;
+      font-size: clamp(48px, 9.5vw, 112px);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: .29em;
+      line-height: 1.08;
+      padding-left: .29em;
+      transform: skewX(-10deg) scaleX(.96);
+      -webkit-text-stroke: 1px #bcb5aa;
+      text-shadow: 2px 2px 0 #5c5750, 0 0 34px #ffffff12;
+    }
+    .rule {
+      width: 54px;
+      height: 1px;
+      background: #777168;
+      margin: 22px auto 0;
+      opacity: .7;
+    }
+    .cross-wrap {
+      position: relative;
+      z-index: 1;
+      margin: 24px auto 0;
+      opacity: .92;
+      width: 58px;
+      height: 86px;
+      animation: cross-pulse 2.2s ease-in-out infinite;
+      transform-origin: center;
+      filter: drop-shadow(0 0 10px #d5d0c633);
+    }
+    .cross-wrap svg { display: block; width: 100%; height: 100%; }
+    @keyframes cross-pulse {
+      0%, 100% { transform: scale(1); opacity: .78; }
+      50% { transform: scale(1.13); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cross-wrap { animation: none; }
+    }
+    @media (max-width: 520px) {
+      h1 { letter-spacing: .15em; padding-left: .15em; }
+      .exit { top: 24px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="number-field" aria-hidden="true">
+      <span class="number-mark" style="left:3.4%;top:5.8%">444</span>
+      <span class="number-mark" style="left:17.0%;top:5.9%">444</span>
+      <span class="number-mark" style="left:34.7%;top:9.3%">444</span>
+      <span class="number-mark" style="left:67.8%;top:5.5%">444</span>
+      <span class="number-mark" style="left:85.7%;top:11.2%">444</span>
+      <span class="number-mark" style="left:94.0%;top:14.5%">444</span>
+      <span class="number-mark" style="left:8.6%;top:19.9%">444</span>
+      <span class="number-mark" style="left:23.9%;top:15.1%">444</span>
+      <span class="number-mark" style="left:44.7%;top:18.8%">444</span>
+      <span class="number-mark" style="left:76.9%;top:18.6%">444</span>
+      <span class="number-mark" style="left:91.4%;top:24.2%">444</span>
+      <span class="number-mark" style="left:1.5%;top:32.9%">444</span>
+      <span class="number-mark" style="left:15.9%;top:29.6%">444</span>
+      <span class="number-mark" style="left:32.4%;top:34.7%">444</span>
+      <span class="number-mark" style="left:68.4%;top:31.1%">444</span>
+      <span class="number-mark" style="left:84.5%;top:37.9%">444</span>
+      <span class="number-mark" style="left:98.7%;top:41.3%">444</span>
+      <span class="number-mark" style="left:7.3%;top:48.5%">444</span>
+      <span class="number-mark" style="left:24.2%;top:43.8%">444</span>
+      <span class="number-mark" style="left:78.4%;top:46.9%">444</span>
+      <span class="number-mark" style="left:93.3%;top:55.1%">444</span>
+      <span class="number-mark" style="left:2.3%;top:62.3%">444</span>
+      <span class="number-mark" style="left:18.1%;top:57.4%">444</span>
+      <span class="number-mark" style="left:34.7%;top:64.0%">444</span>
+      <span class="number-mark" style="left:68.7%;top:62.0%">444</span>
+      <span class="number-mark" style="left:86.4%;top:66.5%">444</span>
+      <span class="number-mark" style="left:99.0%;top:74.2%">444</span>
+      <span class="number-mark" style="left:10.5%;top:77.0%">444</span>
+      <span class="number-mark" style="left:24.7%;top:74.6%">444</span>
+      <span class="number-mark" style="left:41.7%;top:82.4%">444</span>
+      <span class="number-mark" style="left:76.3%;top:78.7%">444</span>
+      <span class="number-mark" style="left:91.6%;top:84.1%">444</span>
+      <span class="number-mark" style="left:2.3%;top:94.3%">444</span>
+      <span class="number-mark" style="left:20.7%;top:91.2%">444</span>
+      <span class="number-mark" style="left:37.8%;top:96.3%">444</span>
+      <span class="number-mark" style="left:61.5%;top:90.5%">444</span>
+      <span class="number-mark" style="left:83.4%;top:95.2%">444</span>
+      <span class="number-mark" style="left:96.6%;top:94.5%">444</span>
+      <span class="number-mark" style="left:51.2%;top:8.4%">444</span>
+      <span class="number-mark" style="left:57.6%;top:25.4%">444</span>
+      <span class="number-mark" style="left:11.7%;top:86.7%">444</span>
+      <span class="number-mark" style="left:57.2%;top:72.3%">444</span>
+      <span class="number-mark" style="left:47.9%;top:38.6%">444</span>
+      <span class="number-mark" style="left:32.3%;top:52.6%">444</span>
+      <span class="number-mark" style="left:73.3%;top:91.7%">444</span>
+      <span class="number-mark" style="left:89.7%;top:31.0%">444</span>
+    </div>
+    <button class="exit" type="button" id="exitButton">EXIT</button>
+    <section class="center" aria-label="Immortal">
+      <h1>IMMORTAL</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="cross-wrap" aria-label="Католический крест" role="img">
+      <svg viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 2 38 19 36 34 61 29 48 42 38 43 40 91 32 82 24 91 26 43 16 42 3 29 28 34 26 19Z" fill="#d5d0c6"/>
+        <path d="M32 7 34 37 32 86 29 38Z" fill="#fff" fill-opacity=".22"/>
+      </svg>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('exitButton').addEventListener('click', () => {
+      window.close();
+      document.body.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;background:#000000;color:#e9e5dc;font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase">Сеанс завершён</main>';
+    });
+  </script>
+</body>
+</html>
